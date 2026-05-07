@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Журнал</title>
+    <link rel="stylesheet" href="design.css">
+</head>
+<body>
+    <div class="main-layout">
+        <aside class="side-panel">
+            <div class="brand">Журнал-<span>Оценок</span></div>
+            <nav class="nav-links">
+                <button class="nav-item active" onclick="openPane('import', this)">Импорт данных</button>
+                <button class="nav-item" onclick="openPane('registry', this)">Журнал</button>
+                <button class="nav-item" onclick="openPane('analytics', this)">Аналитика</button>
+                <button class="nav-item" onclick="openPane('visuals', this)">Диаграммы</button>
+                <button class="nav-item" onclick="openPane('guide', this)">Инструкция</button>
+                <button class="nav-item" onclick="openPane('author', this)">Разработчик</button>
+            </nav>
+        </aside>
+
+        <section class="viewport">
+            <div id="import" class="pane active">
+                <header><h1>Загрузка данных</h1></header>
+                <div class="work-card">
+                    <label class="file-drop">
+                        <span>Нажмите для выбора файла (.csv, .txt)</span>
+                        <input type="file" id="fileInp" accept=".csv,.txt" onchange="readSource(this)" style="display:none">
+                    </label>
+                </div>
+            </div>
+
+            <div id="registry" class="pane">
+                <header><h1>Редактор записей</h1></header>
+                <div class="work-card">
+                    <div class="input-row">
+                        <input type="text" id="inpFio" placeholder="ФИО">
+                        <input type="text" id="inpGrp" placeholder="Класс">
+                        <input type="text" id="inpSub" placeholder="Предмет">
+                        <input type="text" id="inpGrd" placeholder="Оценки (через запятую)">
+                    </div>
+                    <div class="btns">
+                        <button onclick="addNew()" class="btn-primary">Добавить</button>
+                        <button onclick="applyMod()" id="modBtn" disabled>Изменить</button>
+                        <button onclick="discardRec()" id="delBtn" disabled class="btn-danger">Удалить</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table id="tableMain">
+                        <thead>
+                            <tr><th>ФИО</th><th>Класс</th><th>Предмет</th><th>Оценки</th></tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="analytics" class="pane">
+                <header><h1>Статистика</h1></header>
+                <div class="work-card" id="statsOut"></div>
+            </div>
+
+            <div id="visuals" class="pane">
+                <header><h1>Графики</h1></header>
+                <div class="work-card">
+                    <canvas id="chartArea" width="500" height="300"></canvas>
+                </div>
+            </div>
+            <div id="guide" class="pane">
+                <header><h1>Справка</h1></header>
+                <div class="work-card">
+                    <p>Загрузите CSV файл в разделе "Импорт". В "Журнале" можно редактировать данные кликом по строке.</p>
+                </div>
+            </div>
+
+            <div id="author" class="pane">
+                <header><h1>Автор</h1></header>
+                <div class="work-card profile">
+                    <img src="photo.jpg" alt="Фото" class="dev-img">
+                    <div class="dev-details">
+                        <h2>Прозорова Эрика Алексеевна</h2>
+                        <p>prozorovaerika@mail.ru</p>
+			<p>БС-302<p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="logic.js"></script>
+</body>
+</html>
